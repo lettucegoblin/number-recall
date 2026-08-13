@@ -1,0 +1,21 @@
+version: '3.9'
+
+services:
+  number-recall:
+    build: .
+    container_name: number-recall
+    restart: unless-stopped
+    networks:
+      - web_proxy
+    environment:
+      - PORT=3001
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.number-recall.rule=Host(`goblinpowered.com`) && PathPrefix(`/numberrecall`)"
+      - "traefik.http.routers.number-recall.entrypoints=websecure"
+      - "traefik.http.routers.number-recall.tls.certresolver=myresolver"
+      - "traefik.http.services.number-recall.loadbalancer.server.port=3001"
+
+networks:
+  web_proxy:
+    external: true
